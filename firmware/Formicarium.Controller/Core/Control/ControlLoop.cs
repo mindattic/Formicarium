@@ -230,8 +230,13 @@ namespace Formicarium.Core.Control
             state.RiserCounts = snapshot.RiserCounts;
             state.RiserRatesPerMinute = snapshot.RiserRatesPerMinute;
             state.RiserDebouncedCounts = snapshot.RiserDebouncedCounts;
-            state.RiserChannel = _lighting.ChannelForRiser;
-            state.RiserBrightness = brightness;
+            // Copies, not the lighting controller's own arrays: those are rewritten in place on
+            // every tick, and the HTTP thread serialises this state while the next tick runs, so
+            // sharing them could publish a half-rotated channel mapping.
+            state.RiserChannel = new int[_lighting.ChannelForRiser.Length];
+            Array.Copy(_lighting.ChannelForRiser, state.RiserChannel, state.RiserChannel.Length);
+            state.RiserBrightness = new double[brightness.Length];
+            Array.Copy(brightness, state.RiserBrightness, state.RiserBrightness.Length);
             state.AssignmentDayNumber = _lighting.AssignmentDayNumber;
             state.LightingMode = (int)_lighting.Mode;
             state.LightCurfewActive = _lighting.InCurfew;
