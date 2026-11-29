@@ -1,0 +1,58 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "kind": "hardware",
+  "tagline": "An ant habitat that keeps the colony alive while you sleep.",
+  "summary": "Formicarium is a self-regulating ant habitat: one acrylic column with a heated, self-watering nest, ESP32 firmware written in C# on .NET nanoFramework, and a Blazor dashboard that runs the real control loop against a colony simulator.",
+  "pitchTitle": "Warm, humid and fed, without daily care",
+  "pitch": [
+    "Formicarium is designed to keep a colony of *Tetramorium immigrans* (pavement ants) warm, humid and fed on its own. Heating, hydration, airflow and sugar feeding are automatic, and every failure worth worrying about (a cooked nest, a flooded nest, a colony cut off from food) is guarded by a tested safety rule.",
+    "The habitat is one rigid square column, 8 x 8 inches inside and 26 inches tall: a ballasted base with the pumps, a carved Ytong nest core, an electronics bay with a slide-out drawer, an outworld and a vented lid. Three solvent-welded acrylic risers carry the load and give the ants three always-open routes between nest and outworld.",
+    "One hardware-free control core is compiled into the ESP32 firmware, the desktop tests and the dashboard simulator, so the code that runs on the device is the same code that was tested. The simulator fast-forwards a week of slow failures in milliseconds, so the safety rules are proven rather than hoped about.",
+    "It is also a behavioural experiment. Each riser mouth is lit from below in a colour that tracks its own traffic, rotating on a three-day cycle, to see whether ants drift toward the channel they can barely see."
+  ],
+  "audience": [
+    { "title": "Ant keepers", "text": "A design for a habitat that holds nest temperature, wicks water evenly and doses sugar water on schedule." },
+    { "title": "Embedded C# developers", "text": "A worked example of .NET nanoFramework firmware whose control logic is unit tested on the desktop through linked sources." },
+    { "title": "Makers and builders", "text": "A full bill of materials, cut list, pin map and a 44-step build manual with an interactive 3D blueprint that works offline." }
+  ],
+  "features": [
+    { "title": "Heated, self-watering nest", "text": "A 12 V silicone heating cable with hysteresis control holds the nest at 79 to 83 °F, and a pump fills a 131 mL reservoir that wicks into the core; nothing is ever pumped into the nest." },
+    { "title": "Safety by design", "text": "Failed reads are invalid, never stale; fail-safe means off; the over-temperature cutout reads every nest probe; boot state is every output off until a sensor has read." },
+    { "title": "Two-zone airflow", "text": "A lid fan gated on outworld humidity and a nest exhaust gated on nest humidity as a mould guard, with a passive intake for cross-flow." },
+    { "title": "Automatic feeding", "text": "A peristaltic pump doses sugar water into the outworld dish daily, never twice after a reboot or clock jump. Protein feeding stays manual on purpose." },
+    { "title": "Traffic and light", "text": "An IR break-beam per riser feeds a rolling traffic rate, and an RGB ring under each riser mouth runs the colour experiment." },
+    { "title": "One tested control core", "text": "The same `Core/` sources ship to the ESP32, run under 58 NUnit tests and drive the dashboard's simulator." },
+    { "title": "A Blazor dashboard", "text": "Home, History, Traffic, Camera and Build pages, with telemetry stored through EF Core and an IR-capable camera feed invisible to the ants." },
+    { "title": "An offline build manual", "text": "An interactive 3D blueprint (Three.js, with Babylon.js for comparison), drawings, parts and pin tables, and a 44-step build sequence whose progress is saved." },
+    { "title": "Firmware that really compiles", "text": "A script builds the deployable nanoFramework image without installing anything machine-wide; Wi-Fi credentials never enter source." }
+  ],
+  "stepsTitle": "Try it before any parts arrive",
+  "steps": [
+    { "title": "Clone and build", "text": "All you need is the .NET 10 SDK." },
+    { "title": "Run the dashboard", "text": "It starts against the colony simulator at 120x wall-clock, so a full day passes in twelve minutes." },
+    { "title": "Open the build manual", "text": "Visit `/build` for the 3D blueprint, parts, pin map and step-by-step sequence." },
+    { "title": "Point it at hardware", "text": "Set `Controller:UseSimulator` to `false` and point `Controller:BaseAddress` at the ESP32; nothing else changes." }
+  ],
+  "quickstart": {
+    "title": "Run the simulator",
+    "text": "Needs the .NET 10 SDK. Building the firmware image additionally needs MSBuild from Visual Studio or Build Tools.",
+    "lang": "bash",
+    "code": "git clone https://github.com/mindattic/Formicarium.git\ncd Formicarium\ndotnet run --project dashboard/Formicarium.Dashboard"
+  },
+  "stack": ["C#", ".NET nanoFramework", "ESP32", ".NET 10", "Blazor Server", "EF Core", "Three.js"],
+  "ecosystem": {
+    "text": "Formicarium sits with MindAttic's other hardware designs. Its dashboard settings live in MindAttic.Vault, and it deploys with the shared MindAttic run menu.",
+    "related": [
+      { "name": "Hardware.Claudia", "text": "A Claude-powered voice assistant on a Raspberry Pi" },
+      { "name": "Hardware.ChiMesh", "text": "Solar-powered LoRa mesh nodes for off-grid messaging" },
+      { "name": "MindAttic.Vault", "text": "Settings for every app, including the dashboard" }
+    ]
+  },
+  "status": {
+    "stage": "Design complete",
+    "headline": "Complete on paper; first column not yet built",
+    "text": "The firmware compiles to a deployable image, the control logic is unit tested, and the dashboard runs the real policy against a simulator, but nothing has been ordered and the firmware has never run on an ESP32. The milestone is one real column: parts sourced, firmware proven on the board, every subsystem through bring-up, and a two-week empty run with clean telemetry before any colony moves in.",
+    "milestone": "Formicarium 1.0: the first column built, burned in and ready for a colony."
+  },
+  "callToAction": "Explore the build"
+}
