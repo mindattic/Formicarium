@@ -38,7 +38,7 @@ _Nothing recorded yet._
 | FOR-T15 | 2026-10-16 | chore | closed | Bug hunt: run an exhaustive /bughunt over the whole repo and fix every real bug found (each fix under its own fix ticket), then hunt again; close this only when a full pass finds nothing | children done |
 | FOR-T16 | 2026-10-16 | chore | wont-do | Run the full unit test suite and fix every failure (each under its own fix ticket) until it passes; put the passing run in --ref. No test project: close this wont-do saying so | portfolio reset: generic test-sweep loop; tests run only on owner request |
 | FOR-T17 | 2026-10-16 | chore | wont-do | Clean up code and docs: remove dead code, stale comments and outdated or duplicated docs, and simplify where behaviour doesn't change (/simplify); tests stay green | portfolio reset: generic cleanup sweep, not milestone work |
-| FOR-T18 | 2026-10-16 | docs | open | Bring README.md up to date with the code as it is now (what it is, setup, usage, commands, current state), following codex-standard/README-STYLE.md; README.htm regenerated if the repo has one | user request 2026-10-16: approved repo sweep |
+| FOR-T18 | 2026-10-16 | docs | closed | Bring README.md up to date with the code as it is now (what it is, setup, usage, commands, current state), following codex-standard/README-STYLE.md; README.htm regenerated if the repo has one | MAT-T360 done by FOR-T64 (README is a wiki pointer; content in docs/overview.md) |
 | FOR-T19 | 2026-10-19 | chore | wont-do | Convert tracked source files to LF line endings via .gitattributes, per HOUSE-LAW-13 (low priority) | — |
 | FOR-T20 | 2026-10-20 | docs | closed | Publish Formicarium docs to GitHub Pages via the shared Agency DocFX pipeline: run adopt-docs-site.ps1 (README.md as home page, docs/*.md as articles, API reference only where the code builds in CI), enable Pages with build_type=workflow, set the repo homepage URL, retire tools/build-readme.ps1 and README.htm, confirm the docs Actions run is green and https://mindattic.github.io/Formicarium/ returns 200. Depends on MAT-T8. | — |
 | FOR-T21 | 2026-10-22 | docs | closed | Update USER_STORIES.md | — |
@@ -64,11 +64,11 @@ _Nothing recorded yet._
 | FOR-T41 | 2026-11-27 | chore | closed | Portfolio reset (MAT-T324): release charter (docs/RELEASE.md, one milestone), bible, and triage of every open ticket into epic>feature>task for: Formicarium, Hardware.ChiMesh, Hardware.Claudia | Formicarium c9b9e8f, Hardware.ChiMesh b7de50d, Hardware.Claudia 011110d |
 | FOR-T42 | 2026-11-27 | feature | open | The local dashboard installs on R:, opens on local SQL Server and labels every firmware fault correctly, before any real controller talks to it | — |
 | FOR-T43 | 2026-11-27 | feature | open | Dashboard deploys to R:\MindAttic\Apps\Formicarium and stores telemetry in local SQL Server, not the decommissioned Azure SQL | — |
-| FOR-T44 | 2026-11-27 | fix | open | FormicariumSettings.DefaultDatabaseConnection still points at sql-mindattic-f65744.database.windows.net (Azure, decommissioned 2026-11-26): default it to the Formicarium database on local SQL Server (Server=localhost, Trusted_Connection, TrustServerCertificate), drop the Azure-only comments/retry rationale where now wrong, fix README Quick start line about az login; build only | — |
+| FOR-T44 | 2026-11-27 | fix | open | FormicariumSettings.DefaultDatabaseConnection still points at the decommissioned Azure SQL server (sql-mindattic-f65744): default it to the Formicarium database on local SQL Server (Server=localhost, Trusted_Connection, TrustServerCertificate), drop the Azure-only comments and retry rationale, and fix the az login line in docs/overview.md Quick start; build only | — |
 | FOR-T45 | 2026-11-27 | feature | open | Dashboard fault labels, channels and state fields stay in lockstep with the firmware Core so safety alarms are never mislabelled | — |
 | FOR-T46 | 2026-11-27 | feature | open | Parts in hand, firmware proven on a real ESP32 subsystem by subsystem, and the column assembled | — |
 | FOR-T47 | 2026-11-27 | feature | open | The BOM is current and every part, including the AAC nest core, is ordered | — |
-| FOR-T48 | 2026-11-27 | docs | open | Re-check every vendor link and price in docs/bom.md (last checked 2026-09-03), mark confirmed vs estimate, update the planning total in README Cost and parts | — |
+| FOR-T48 | 2026-11-27 | docs | open | Re-check every vendor link and price in docs/bom.md (last checked 2026-09-03), mark confirmed vs estimate, and update the planning total in docs/overview.md Cost and parts | — |
 | FOR-T49 | 2026-11-27 | chore | open | Owner hands-on: settle the single AAC (Ytong) block source per docs/bom.md, then order the full BOM; record order date and any substitutions in docs/bom.md | — |
 | FOR-T50 | 2026-11-27 | feature | open | Firmware flashed to the ESP32 and every subsystem passes the Build page bring-up order on the bench | — |
 | FOR-T51 | 2026-11-27 | chore | open | Owner hands-on with agent help: nanoff flash nanoFramework + the build-firmware.ps1 image, write Wi-Fi with nanoff --updatessid, confirm /api/state answers and the dashboard (simulator off) shows live data | — |
@@ -80,5 +80,51 @@ _Nothing recorded yet._
 | FOR-T57 | 2026-11-27 | feature | open | The assembled column runs empty for 14 days with the dashboard logging, and the history is reviewed for faults | — |
 | FOR-T58 | 2026-11-27 | chore | open | Owner hands-on: run the empty column 14 days on the R: Release dashboard; note heater duty, humidity, reservoir refills and any fault bits | — |
 | FOR-T59 | 2026-11-27 | chore | open | Review the 14-day History/Traffic data for unexplained faults, setpoint drift or refill anomalies; file fix tasks for real defects, record the result in docs/RELEASE.md section 6 | — |
-| FOR-T60 | 2026-11-27 | feature | open | README, design record and BOM say what was built and what changed from the plan | — |
+| FOR-T60 | 2026-11-27 | feature | open | docs/overview.md, the design record and the BOM say what was built and what changed from the plan | — |
 | FOR-T61 | 2026-11-27 | docs | open | Update formicarium-project.md Where things stand and docs/bom.md to the as-built column: substitutions, real costs, lessons from bring-up and assembly | — |
+| FOR-T62 | 2026-11-27 | feature | wont-do | MS-51 check #2 (exists) fails: R:\MindAttic\Apps\Formicarium\Release holds the dashboard, opening on local SQL Server | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
+| FOR-T63 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 9e1822f |
+| FOR-T64 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| FOR-T65 | 2026-11-30 | feature | closed | The hardware-free Core control loop that keeps the colony warm, humid, ventilated, fed and safe, shared by firmware, tests and simulator | built: firmware/Formicarium.Controller/Core |
+| FOR-T66 | 2026-11-30 | feature | closed | Heating, ventilation and passive hydration controllers | built: Core/Control |
+| FOR-T67 | 2026-11-30 | feature | closed | The nest-bottom probe drives the heating cable with a deadband and minimum dwell so the nest holds 79-83 F | built: Core/Control/HysteresisController.cs, ControlLoop.cs |
+| FOR-T68 | 2026-11-30 | feature | closed | The lid fan follows outworld humidity and the nest exhaust follows nest humidity as a mould guard | built: Core/Control/HysteresisController.cs, Config/Setpoints.cs |
+| FOR-T69 | 2026-11-30 | feature | closed | The pump refills the 131 mL wicking reservoir from its float switch; nothing pumps into the nest | built: Core/Control/HydrationController.cs |
+| FOR-T70 | 2026-11-30 | feature | closed | Fail-safe behaviour proven by tests | built: Core/Control/SafetyWatchdog.cs, FOR-T2, FOR-T3 |
+| FOR-T71 | 2026-11-30 | feature | closed | Any nest probe over the limit cuts the heater, bypassing dwell timers | built: Core/Control/SafetyWatchdog.cs, FOR-T2 |
+| FOR-T72 | 2026-11-30 | feature | closed | Every output boots off and stays off until a sensor reads; a failure turns outputs off, not hold | built: Core/Control/ControlLoop.cs, FOR-LAW-2/5 |
+| FOR-T73 | 2026-11-30 | feature | closed | A failed sensor read is an invalid Reading, never the last value | built: Core/Sensing/Reading.cs, FOR-T3 |
+| FOR-T74 | 2026-11-30 | feature | closed | Daily sugar dose and the traffic-tracking riser lighting experiment | built: Core/Control/FeedScheduler.cs, LightingController.cs |
+| FOR-T75 | 2026-11-30 | feature | closed | The feed pump doses the outworld dish once a day, never before the clock is set and never twice after a reboot | built: Core/Control/FeedScheduler.cs, FOR-T27 |
+| FOR-T76 | 2026-11-30 | feature | closed | Each riser mouth is lit in its own channel at a brightness tracking its traffic, rotating at local midnight with a 22:00-07:00 curfew | built: Core/Control/LightingController.cs, RiserTrafficCounter.cs, FOR-T39 |
+| FOR-T77 | 2026-11-30 | feature | closed | The ESP32 firmware image and the local Blazor dashboard that monitors, simulates and guides the build | built: firmware/, dashboard/ |
+| FOR-T78 | 2026-11-30 | feature | closed | Deployable nanoFramework image and HTTP API | built: firmware/build-firmware.ps1, Net/ |
+| FOR-T79 | 2026-11-30 | feature | closed | build-firmware.ps1 produces the .pe image with no machine-wide install | built: firmware/build-firmware.ps1 |
+| FOR-T80 | 2026-11-30 | feature | closed | The controller serves its state, feed, lighting and service-mode endpoints plus a fallback page | built: Net/HttpApiServer.cs, Net/FallbackPage.cs |
+| FOR-T81 | 2026-11-30 | feature | closed | Monitoring, simulator and build manual | built: dashboard/Formicarium.Dashboard |
+| FOR-T82 | 2026-11-30 | feature | closed | Home shows live readings, outputs and fault bits from the controller | built: Components/Pages/Home.razor, Models/DeviceState.cs |
+| FOR-T83 | 2026-11-30 | feature | closed | History and Traffic chart logged telemetry and riser traffic with the channel in force | built: Pages/History.razor, Pages/Traffic.razor |
+| FOR-T84 | 2026-11-30 | feature | closed | The Camera page shows the IR ONVIF/RTSP feed | built: Pages/Camera.razor |
+| FOR-T85 | 2026-11-30 | feature | closed | The Build page carries the 3D blueprint, drawings, parts and pin tables and a 44-step sequence with stored progress | built: Pages/Build.razor, Shared/Blueprint.razor, BuildChecklist.razor |
+| FOR-T86 | 2026-11-30 | feature | closed | Without hardware the dashboard drives the real ControlLoop against a thermal, hydration and foraging model | built: Services/ColonySimulator.cs |
+| FOR-T87 | 2026-11-30 | feature | closed | Settings live in MindAttic Vault, and service mode forces outputs off while the column is serviced | built: FOR-T23, Home service-mode switch |
+| FOR-T88 | 2026-11-30 | feature | open | The burned-in column receives its colony and keeps it without daily care | — |
+| FOR-T89 | 2026-11-30 | feature | open | The colony moves into the nest | — |
+| FOR-T90 | 2026-11-30 | feature | open | Owner hands-on: order the Tetramorium immigrans colony, connect its test tube to the outworld per the design record and confirm the queen moves into the nest | — |
+| FOR-T91 | 2026-11-30 | feature | open | The colony runs 30 days with heat, humidity, ventilation and sugar feeding automatic and only manual protein and supply-jar refills; the History shows no unexplained fault bits | — |
+| FOR-T92 | 2026-11-30 | feature | open | The traffic-tracking lighting experiment runs and its result is written up | — |
+| FOR-T93 | 2026-11-30 | feature | open | Off, Fixed and ClosedLoop phases run on the populated column | — |
+| FOR-T94 | 2026-11-30 | feature | open | The column runs a dark baseline (Off), a Fixed phase and a ClosedLoop phase, each over full three-day rotations, with every traffic row carrying its channel and brightness | — |
+| FOR-T95 | 2026-11-30 | feature | open | Separate colour from tube position | — |
+| FOR-T96 | 2026-11-30 | feature | open | The Traffic page compares traffic per channel against traffic per riser across rotations and exports the rows as CSV, so the red-channel prediction can be tested | — |
+| FOR-T97 | 2026-11-30 | feature | open | docs/experiment.md states the method, data and result, with charts | — |
+| FOR-T98 | 2026-11-30 | feature | open | Fit and finish, docs current, owner sign-off for the populated column | — |
+| FOR-T99 | 2026-11-30 | feature | open | docs/overview.md, the design record and the Build page describe the populated column and the experiment as run; the dashboard is redeployed to R: Release; the owner signs off | — |
+| FOR-T100 | 2026-11-30 | feature | open | The growing colony gets a second chamber through the capped port without disturbing the nest | — |
+| FOR-T101 | 2026-11-30 | feature | open | The chamber is designed on paper first | — |
+| FOR-T102 | 2026-11-30 | feature | open | The design record, BOM, cut list and Build page gain an expansion chamber that connects through the capped nest-wall port, with its own hydration and a temperature probe | — |
+| FOR-T103 | 2026-11-30 | feature | open | The chamber is built and connected | — |
+| FOR-T104 | 2026-11-30 | feature | open | Owner hands-on: build the chamber and open the capped port without opening the nest; the colony reaches it and the climate holds | — |
+| FOR-T105 | 2026-11-30 | feature | open | Firmware and dashboard read the chamber probe and show it on Home and History | — |
+| FOR-T106 | 2026-11-30 | feature | open | The finished product: docs as built, owner sign-off | — |
+| FOR-T107 | 2026-11-30 | feature | open | Every doc describes the two-chamber column as built, the dashboard is redeployed, and the owner signs off on the finished habitat | — |

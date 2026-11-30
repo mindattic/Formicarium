@@ -38,13 +38,11 @@ self-watering nest, ESP32 firmware in C# on .NET nanoFramework, and a local Blaz
 | 700 | FOR-T56 Burn-in and as-built docs | Two-week empty run and docs that describe the real column | FOR-T57 Two-week empty run (790), FOR-T60 As-built documentation (780) |
 
 ## 5. Out of scope (not before this milestone)
-- Introducing the colony and running the colour/traffic experiment — needs a proven, burned-in column first.
-- Public hosting of the dashboard (auth, TLS, remote reach, Hetzner) — local only; Azure is decommissioned.
-- Automated protein feeding — a jammed feeder rots in the dish; stays manual by design.
-- A powered gate between nest and outworld — rejected in the design record.
-- Broad unit-test backfill of the dashboard (TelemetryStore, BuildProgressStore, HTTP client, simulator) and
-  repo-wide cleanup or bughunt sweeps — real defects found during bring-up are filed as fix tasks instead.
-- Expansion chamber hardware beyond the capped port built into the nest wall.
+The complete product and its release sequence are in `docs/SPEC.md`. Permanent rejections (a powered gate, automated
+protein feeding, public hosting, dashboard test backfill and bughunt sweeps) are on its Never list. Deferred to the
+next milestones, not dropped:
+- Introducing the colony and running the colour/traffic experiment — MS-122, needs a proven, burned-in column first.
+- The expansion chamber through the capped nest-wall port — MS-123.
 
 ## 6. Current verified state
 - Firmware compiles to a deployable nanoFramework image (`firmware/build-firmware.ps1`; five link-time defects
@@ -58,3 +56,6 @@ self-watering nest, ESP32 firmware in C# on .NET nanoFramework, and a local Blaz
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README, design record, BOM and tickets (FOR-T41); Legion vote: Approve, plurality quorum reached, 9/9 voters approve, no dissent.
 - Triage: 16 open → done 0, duplicate 0, wont-do 13 (seven dashboard test backfills FOR-T4..T11, sweeps FOR-T16/T17/T35, Hetzner move FOR-T36..T38), kept 3 (FOR-T7, FOR-T18, FOR-T40), new tasks 10. FOR-T40 also stays part-of MAT-T290 (Agency R: deploy rollout).
+- 2026-11-30 — MAT-T360 consolidation: 23 open → done 1 (FOR-T18, by FOR-T64), superseded 0, wont-do 0, kept 22
+  (three summaries reworded from README to docs/overview.md); spec: built 16, active 12 tasks, next milestones 10
+  stories (MS-122, MS-123). See `docs/SPEC.md`.

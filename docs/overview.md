@@ -172,11 +172,15 @@ Formicarium.slnx
 - The firmware has never run on an ESP32. It compiles and links against the real bindings, which rules out wrong types and signatures, but not wrong behaviour.
 - Nothing has been built. The Build page has the breadboard bring-up order and per-subsystem failure modes ready for when parts arrive.
 
-## Roadmap
+## Scope
 
-- Real-hardware bring-up, then two weeks running empty before the colony is introduced.
-- Public hosting of the dashboard (auth, TLS, remote reach). It is local only for now; the client abstraction keeps that a contained change.
-- Protein feeding stays manual: fruit flies are not worth automating, and a jammed protein feeder would rot in the dish.
+The complete product, every epic, feature and story built or still to come, is in [SPEC.md](SPEC.md), and the current finish line is in [RELEASE.md](RELEASE.md). The release sequence:
+
+- MS-51, the first column running: real-hardware bring-up, then two weeks running empty.
+- MS-122, colony in residence: the colony moves in, 30 days without daily care, and the colour experiment is run and written up.
+- MS-123, expansion chamber: a second chamber through the capped port. This is the finished product.
+
+Never in the product: a powered gate, automated protein feeding (a jammed feeder would rot in the dish), and public hosting of the dashboard, which stays local.
 
 ## Documentation
 
