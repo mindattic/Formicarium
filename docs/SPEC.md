@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+**Place in the ecosystem:** a hardware product (`docs/ECOSYSTEM.md` §2.2); its dashboard uses the platform for settings (Vault) and shipping (the shared run menu).
+
 Formicarium is a self-regulating habitat for one *Tetramorium immigrans* colony: a rigid 8 x 8 x 26 in acrylic column
 (ballasted base, Ytong nest, electronics bay with a drawer, outworld, vented lid) with ESP32 firmware in C# on .NET
 nanoFramework and a local Blazor dashboard. The finished product keeps a growing colony warm, humid, ventilated, fed
@@ -109,7 +111,7 @@ The hardware-free `Core/` control loop shared by firmware, NUnit tests and the d
   outputs off and refuses manual feeds. Evidence: FOR-T23.
 
 ### E3. Dashboard ready for hardware — FOR-T42 — MS-51
-#### F3.1 Local deploy and database — FOR-T43 — MS-51
+#### F3.1 Runs from the standard install — FOR-T43 — MS-51
 - **FOR-T44 Default DB to local SQL** — As the owner, I want the dashboard to open on local SQL Server, so that it runs
   with Azure gone. Acceptance: a fresh run creates the Formicarium database on localhost.
 - **FOR-T40 Formicarium on R:** — Acceptance: Debug and Release builds land and start under
@@ -118,23 +120,23 @@ The hardware-free `Core/` control loop shared by firmware, NUnit tests and the d
 - **FOR-T7 Fault contract parity tests** — Acceptance: dashboard Faults equal firmware Faults by name and value, and
   FaultText describes each bit in priority order.
 
-### E4. Hardware bring-up — FOR-T46 — MS-51
+### E4. A working column — FOR-T46 — MS-51
 #### F4.1 Parts sourced — FOR-T47 — MS-51
 - **FOR-T48 Refresh BOM prices and links**; **FOR-T49 Order parts and nest core** (owner hands-on).
-#### F4.2 Breadboard bring-up — FOR-T50 — MS-51
+#### F4.2 Subsystems proven on the bench — FOR-T50 — MS-51
 - **FOR-T51 Flash firmware to ESP32** (owner hands-on); **FOR-T52 Bench bring-up of subsystems**.
   Acceptance: every subsystem passes the Build page bring-up order on the bench.
-#### F4.3 Column assembly — FOR-T53 — MS-51
+#### F4.3 Column assembled — FOR-T53 — MS-51
 - **FOR-T54 Cut and weld the column**; **FOR-T55 Install electronics and fluids** (owner hands-on).
 
-### E5. Burn-in and as-built docs — FOR-T56 — MS-51
+### E5. A proven, documented column — FOR-T56 — MS-51
 #### F5.1 Two-week empty run — FOR-T57 — MS-51
 - **FOR-T58 Run empty for two weeks** (owner hands-on); **FOR-T59 Review burn-in telemetry**.
 #### F5.2 As-built documentation — FOR-T60 — MS-51
 - **FOR-T61 As-built design record and BOM** — Acceptance: docs describe the column as built.
 
 ### E6. Colony in residence — FOR-T88 — MS-122
-#### F6.1 Introduce the colony — FOR-T89 — MS-122
+#### F6.1 Colony established — FOR-T89 — MS-122
 - **S6.1.1 Order and introduce the colony** — FOR-T90 — MS-122
   As the owner, I want the colony moved into the burned-in nest, so that the habitat does its job.
   Acceptance: Given the colony's test tube connected to the outworld, then the queen moves into the nest.
@@ -144,11 +146,11 @@ The hardware-free `Core/` control loop shared by firmware, NUnit tests and the d
   supply-jar refills were manual.
 
 ### E7. Colour experiment — FOR-T92 — MS-122
-#### F7.1 Run the experiment — FOR-T93 — MS-122
+#### F7.1 Colour preference measured — FOR-T93 — MS-122
 - **S7.1.1 Three-phase experiment schedule** — FOR-T94 — MS-122
   As the owner, I want Off, Fixed and ClosedLoop phases over full three-day rotations, so that the treatment has a
   baseline and a control. Acceptance: every traffic row of each phase carries its channel and brightness.
-#### F7.2 Analyse the result — FOR-T95 — MS-122
+#### F7.2 Result analysed and written up — FOR-T95 — MS-122
 - **S7.2.1 Traffic by channel versus position** — FOR-T96 — MS-122
   As the owner, I want traffic compared per channel against per riser, so that "prefers red" is told apart from
   "prefers the tube nearest the dish". Acceptance: the Traffic page shows both and exports CSV.
@@ -181,7 +183,7 @@ The hardware-free `Core/` control loop shared by firmware, NUnit tests and the d
 - Secrets: Wi-Fi credentials live in the device config block, never in git (FOR-LAW-9); settings in MindAttic Vault.
 
 ## 6. Interfaces and dependencies
-- MindAttic.Vault (settings), the shared Agency run menu (`run.ps1`, deploy to `R:\MindAttic\Apps\Formicarium`).
+- **Platform by concern** (`docs/ECOSYSTEM.md` §2.1): credentials and settings, MindAttic.Vault (database connection, FOR-T44); shipping, the shared run menu (FOR-T40); the plan, MindAttic.Tickets; documentation hub, MindAttic.Docs. (`run.ps1`, deploy to `R:\MindAttic\Apps\Formicarium`).
 - Outside: nanoFramework tooling (`nanoff`), an ONVIF/RTSP camera, vendors in `docs/bom.md`.
 - The controller's HTTP API is the contract between firmware and dashboard; fault bits must match by name and value.
 
@@ -194,3 +196,5 @@ The hardware-free `Core/` control loop shared by firmware, NUnit tests and the d
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, design record, overview, code and ticket history; release sequence MS-51, MS-122, MS-123 | MAT-T375 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 8 renamed, 0 buckets dissolved, 17 requires added (milestone chain MS-51 -> MS-122 -> MS-123 and bench-to-burn-in order), 2 platform re-points (FOR-T40 shared run menu, FOR-T44 connection string from Vault) | MAT-T475 |
+| 2026-11-30 | Single-feature epic FOR-T88 kept: one outcome with one capability (colony established) | MAT-T475 |

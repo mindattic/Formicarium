@@ -60,23 +60,23 @@ _Nothing recorded yet._
 | FOR-T37 | 2026-11-25 | chore | wont-do | Move Formicarium to Hetzner SQL with the DB move script, verify, and repoint Formicarium's connection strings (Vault + server env file) | portfolio reset: Azure decommissioned 2026-11-26, Hetzner hosting out of scope; dashboard runs locally |
 | FOR-T38 | 2026-11-25 | feature | wont-do | Add Formicarium to the reusable deploy workflow and a systemd/Caddy entry, deploy on push to main, verify /health and the main pages; if Formicarium only runs locally, record that and close | portfolio reset: Azure decommissioned 2026-11-26, Hetzner hosting out of scope; dashboard runs locally |
 | FOR-T39 | 2026-11-26 | fix | closed | ControlLoop.BuildState publishes the lighting controller's live RiserChannel/RiserBrightness arrays, so the HTTP thread can serialise a half-updated mapping; copy them into the state | de60bee |
-| FOR-T40 | 2026-11-26 | feature | open | Formicarium: adopt (or confirm) the shared run menu over deploy-lib.ps1, run Redeploy, and confirm its exe lands and starts at R:\MindAttic\Apps\Formicarium\Debug and \Release; repoint anything in the repo still naming an old deploy path. Outcome: both builds exist under R: and launch | — |
+| FOR-T40 | 2026-11-26 | feature | open | Install the dashboard through the shared run menu (MindAttic.Agency deploy-lib run.ps1/run.bat) to R:\MindAttic\Apps\Formicarium | — |
 | FOR-T41 | 2026-11-27 | chore | closed | Portfolio reset (MAT-T324): release charter (docs/RELEASE.md, one milestone), bible, and triage of every open ticket into epic>feature>task for: Formicarium, Hardware.ChiMesh, Hardware.Claudia | Formicarium c9b9e8f, Hardware.ChiMesh b7de50d, Hardware.Claudia 011110d |
 | FOR-T42 | 2026-11-27 | feature | open | The local dashboard installs on R:, opens on local SQL Server and labels every firmware fault correctly, before any real controller talks to it | — |
-| FOR-T43 | 2026-11-27 | feature | open | Dashboard deploys to R:\MindAttic\Apps\Formicarium and stores telemetry in local SQL Server, not the decommissioned Azure SQL | — |
-| FOR-T44 | 2026-11-27 | fix | open | FormicariumSettings.DefaultDatabaseConnection still points at the decommissioned Azure SQL server (sql-mindattic-f65744): default it to the Formicarium database on local SQL Server (Server=localhost, Trusted_Connection, TrustServerCertificate), drop the Azure-only comments and retry rationale, and fix the az login line in docs/overview.md Quick start; build only | — |
+| FOR-T43 | 2026-11-27 | feature | open | The dashboard installs and runs through the shared run menu to R:\MindAttic\Apps, with its database settings resolved from Vault and defaulting to local SQL | — |
+| FOR-T44 | 2026-11-27 | fix | open | Default the dashboard database to local SQL Server, with the connection string resolved from Vault settings (no Azure, no connection string in the repo) | — |
 | FOR-T45 | 2026-11-27 | feature | open | Dashboard fault labels, channels and state fields stay in lockstep with the firmware Core so safety alarms are never mislabelled | — |
-| FOR-T46 | 2026-11-27 | feature | open | Parts in hand, firmware proven on a real ESP32 subsystem by subsystem, and the column assembled | — |
+| FOR-T46 | 2026-11-27 | feature | open | One column is built and every subsystem works: parts on hand, subsystems proven on the bench, column assembled | — |
 | FOR-T47 | 2026-11-27 | feature | open | The BOM is current and every part, including the AAC nest core, is ordered | — |
 | FOR-T48 | 2026-11-27 | docs | open | Re-check every vendor link and price in docs/bom.md (last checked 2026-09-03), mark confirmed vs estimate, and update the planning total in docs/overview.md Cost and parts | — |
 | FOR-T49 | 2026-11-27 | chore | open | Owner hands-on: settle the single AAC (Ytong) block source per docs/bom.md, then order the full BOM; record order date and any substitutions in docs/bom.md | — |
-| FOR-T50 | 2026-11-27 | feature | open | Firmware flashed to the ESP32 and every subsystem passes the Build page bring-up order on the bench | — |
+| FOR-T50 | 2026-11-27 | feature | open | Firmware is on the ESP32 and every subsystem works on the bench before assembly | — |
 | FOR-T51 | 2026-11-27 | chore | open | Owner hands-on with agent help: nanoff flash nanoFramework + the build-firmware.ps1 image, write Wi-Fi with nanoff --updatessid, confirm /api/state answers and the dashboard (simulator off) shows live data | — |
 | FOR-T52 | 2026-11-27 | chore | open | Work the Build page breadboard bring-up order (sensors, heater, pumps, fans, break-beams, LED rings) on the bench; file each firmware defect found as its own fix task under this feature | — |
-| FOR-T53 | 2026-11-27 | feature | open | The acrylic column, nest core, bay drawer and base are built per the 44-step sequence | — |
+| FOR-T53 | 2026-11-27 | feature | open | The column is built and its electronics and fluids installed | — |
 | FOR-T54 | 2026-11-27 | chore | open | Owner hands-on: cut acrylic per the docs/bom.md cut list, carve the Ytong slabs with the expansion port, weld risers and plates (Build page phases 1-2), ticking steps in the Build checklist | — |
 | FOR-T55 | 2026-11-27 | chore | open | Owner hands-on: fit the drawer electronics, LED rings, fans, pumps, reservoir and supply jar (Build page phases 3-4), then repeat the subsystem checks in the assembled column | — |
-| FOR-T56 | 2026-11-27 | feature | open | The finished column runs empty for two weeks and the docs describe it as built | — |
+| FOR-T56 | 2026-11-27 | feature | open | The empty column has run two weeks with its telemetry reviewed, and the as-built record matches it | — |
 | FOR-T57 | 2026-11-27 | feature | open | The assembled column runs empty for 14 days with the dashboard logging, and the history is reviewed for faults | — |
 | FOR-T58 | 2026-11-27 | chore | open | Owner hands-on: run the empty column 14 days on the R: Release dashboard; note heater duty, humidity, reservoir refills and any fault bits | — |
 | FOR-T59 | 2026-11-27 | chore | open | Review the 14-day History/Traffic data for unexplained faults, setpoint drift or refill anomalies; file fix tasks for real defects, record the result in docs/RELEASE.md section 6 | — |
@@ -109,13 +109,13 @@ _Nothing recorded yet._
 | FOR-T86 | 2026-11-30 | feature | closed | Without hardware the dashboard drives the real ControlLoop against a thermal, hydration and foraging model | built: Services/ColonySimulator.cs |
 | FOR-T87 | 2026-11-30 | feature | closed | Settings live in MindAttic Vault, and service mode forces outputs off while the column is serviced | built: FOR-T23, Home service-mode switch |
 | FOR-T88 | 2026-11-30 | feature | open | The burned-in column receives its colony and keeps it without daily care | — |
-| FOR-T89 | 2026-11-30 | feature | open | The colony moves into the nest | — |
+| FOR-T89 | 2026-11-30 | feature | open | A colony lives in the column and thrives for thirty days without daily care | — |
 | FOR-T90 | 2026-11-30 | feature | open | Owner hands-on: order the Tetramorium immigrans colony, connect its test tube to the outworld per the design record and confirm the queen moves into the nest | — |
 | FOR-T91 | 2026-11-30 | feature | open | The colony runs 30 days with heat, humidity, ventilation and sugar feeding automatic and only manual protein and supply-jar refills; the History shows no unexplained fault bits | — |
 | FOR-T92 | 2026-11-30 | feature | open | The traffic-tracking lighting experiment runs and its result is written up | — |
-| FOR-T93 | 2026-11-30 | feature | open | Off, Fixed and ClosedLoop phases run on the populated column | — |
+| FOR-T93 | 2026-11-30 | feature | open | The three-phase colour experiment is run on the established colony | — |
 | FOR-T94 | 2026-11-30 | feature | open | The column runs a dark baseline (Off), a Fixed phase and a ClosedLoop phase, each over full three-day rotations, with every traffic row carrying its channel and brightness | — |
-| FOR-T95 | 2026-11-30 | feature | open | Separate colour from tube position | — |
+| FOR-T95 | 2026-11-30 | feature | open | Traffic by channel colour versus position is analysed and written up | — |
 | FOR-T96 | 2026-11-30 | feature | open | The Traffic page compares traffic per channel against traffic per riser across rotations and exports the rows as CSV, so the red-channel prediction can be tested | — |
 | FOR-T97 | 2026-11-30 | feature | open | docs/experiment.md states the method, data and result, with charts | — |
 | FOR-T98 | 2026-11-30 | feature | open | Fit and finish, docs current, owner sign-off for the populated column | — |

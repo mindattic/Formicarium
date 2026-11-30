@@ -34,8 +34,8 @@ self-watering nest, ESP32 firmware in C# on .NET nanoFramework, and a local Blaz
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
 | 900 | FOR-T42 Dashboard ready for hardware | Dashboard on R: and local SQL, fault labels in lockstep with firmware | FOR-T43 Local deploy and database (990), FOR-T45 Firmware fault contract (980) |
-| 800 | FOR-T46 Hardware bring-up | Parts ordered, firmware proven on the ESP32, column assembled | FOR-T47 Parts sourced (890), FOR-T50 Breadboard bring-up (880), FOR-T53 Column assembly (870) |
-| 700 | FOR-T56 Burn-in and as-built docs | Two-week empty run and docs that describe the real column | FOR-T57 Two-week empty run (790), FOR-T60 As-built documentation (780) |
+| 800 | FOR-T46 A working column | Parts ordered, firmware proven on the ESP32, column assembled | FOR-T47 Parts sourced (890), FOR-T50 Breadboard bring-up (880), FOR-T53 Column assembly (870) |
+| 700 | FOR-T56 A proven, documented column | Two-week empty run and docs that describe the real column | FOR-T57 Two-week empty run (790), FOR-T60 As-built documentation (780) |
 
 ## 5. Out of scope (not before this milestone)
 The complete product and its release sequence are in `docs/SPEC.md`. Permanent rejections (a powered gate, automated
