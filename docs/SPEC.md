@@ -196,5 +196,5 @@ The hardware-free `Core/` control loop shared by firmware, NUnit tests and the d
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, design record, overview, code and ticket history; release sequence MS-51, MS-122, MS-123 | MAT-T375 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 8 renamed, 0 buckets dissolved, 17 requires added (milestone chain MS-51 -> MS-122 -> MS-123 and bench-to-burn-in order), 2 platform re-points (FOR-T40 shared run menu, FOR-T44 connection string from Vault) | MAT-T475 |
+| 2026-11-30 | MAT-T462 single-source pass: 8 renamed, 0 buckets dissolved, 17 requires added (milestone chain MS-51 -> MS-122 -> MS-123 and bench-to-burn-in order), 2 platform re-points (FOR-T40 shared run menu, FOR-T44 connection string from Vault) | MAT-T475 |
 | 2026-11-30 | Single-feature epic FOR-T88 kept: one outcome with one capability (colony established) | MAT-T475 |
