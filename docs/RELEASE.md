@@ -50,7 +50,8 @@ next milestones, not dropped:
 - Control core is shared by firmware, NUnit tests and the dashboard simulator; safety rules in README are tested.
 - Dashboard: Home, History, Traffic, Camera and Build pages; settings live in MindAttic Vault (FOR-T23).
 - Lighting state published thread-safely (de60bee, FOR-T39); bughunt fixes c370eef (FOR-T26).
-- Shared run menu adopted (37af947, MAT-T306); the R: deploy itself is not yet verified (FOR-T40).
+- Shared run menu adopted (37af947, MAT-T306); the R: deploy verified both Debug and Release build, land
+  under `R:\MindAttic\Apps\Formicarium` and start (FOR-T40).
 - Nothing has been ordered or built; the firmware has never run on an ESP32.
 
 ## 7. Decision record
