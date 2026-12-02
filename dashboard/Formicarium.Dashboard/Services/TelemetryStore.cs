@@ -30,9 +30,9 @@ public sealed class TelemetryStore(IDbContextFactory<FormicariumDbContext> conte
 
         try
         {
-            // The retrying execution strategy (Azure SQL serverless resume) refuses a user-started
-            // transaction unless the whole unit runs inside it, so each attempt gets a fresh context and
-            // transaction. Replaying is safe: the sample rows are replaced by key, not appended.
+            // EnableRetryOnFailure's execution strategy refuses a user-started transaction unless the
+            // whole unit runs inside it, so each attempt gets a fresh context and transaction. Replaying
+            // is safe: the sample rows are replaced by key, not appended.
             await using var strategyContext = await contextFactory.CreateDbContextAsync(cancellationToken);
             var strategy = strategyContext.Database.CreateExecutionStrategy();
 

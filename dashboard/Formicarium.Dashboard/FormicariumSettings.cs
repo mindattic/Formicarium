@@ -24,12 +24,12 @@ public sealed class FormicariumSettings
     public string DatabaseConnection { get; set; } = DefaultDatabaseConnection;
 
     /// <summary>
-    /// The default database: <c>Formicarium</c> on the MindAttic Azure SQL server, opened with the
-    /// developer's own <c>az login</c> (no secret in the string, no local SQL Server).
+    /// The default database: <c>Formicarium</c> on local SQL Server, opened with the current Windows
+    /// login (no secret in the string, no Azure). Edit the Database setting in MindAttic Vault to
+    /// point at a different SQL Server instance.
     /// </summary>
     public const string DefaultDatabaseConnection =
-        "Server=tcp:sql-mindattic-f65744.database.windows.net,1433;Database=Formicarium;" +
-        "Authentication=Active Directory Default;Encrypt=True;Connect Timeout=60;MultipleActiveResultSets=True;";
+        "Server=localhost;Database=Formicarium;Trusted_Connection=True;TrustServerCertificate=True;";
 
     public sealed class ControllerSettings
     {
