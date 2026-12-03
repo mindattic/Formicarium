@@ -47,7 +47,7 @@ dashboard/               Blazor Server .NET 10, EF Core on SQL Server, settings 
 - `dashboard/Formicarium.Dashboard` — pages Home, History, Traffic, Camera, Build; `ColonyMonitor` is the single
   poller of the controller; `TelemetryStore` and `BuildProgressStore` persist to SQL Server.
 - `dashboard/Formicarium.Dashboard.Tests` — NUnit for the Vault settings import.
-- `run.ps1` / `run.bat` — the shared run menu deploying the dashboard to `R:\MindAttic\Apps\Formicarium`.
+- `run.ps1` / `run.bat` — the shared run menu deploying the dashboard to `<Release folder>\Formicarium`.
 
 ### 4.2 Domain model
 - **Column** — base, nest, electronics bay (with drawer), outworld, lid; three load-bearing risers.

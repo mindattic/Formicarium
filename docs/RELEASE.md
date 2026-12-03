@@ -15,7 +15,7 @@ self-watering nest, ESP32 firmware in C# on .NET nanoFramework, and a local Blaz
 ## 2. The milestone: Formicarium 1.0, first column running {#milestone}
 - **Milestone:** MS-51, "first column built and ready for a colony"
 - **Published means:** one physical column on the owner's desk; the dashboard runs locally from
-  `R:\MindAttic\Apps\Formicarium\Release` against local SQL Server; the build guide is this repo's README,
+  `<Release folder>\Formicarium` (one flat Release copy, `/release`) against local SQL Server; the build guide is this repo's README,
   `docs/` and the dashboard's Build page (GitHub Pages docs site).
 - **The natural stopping point:** the design is already complete on paper (firmware compiles, 58 control tests,
   simulator, 44-step build manual). What is missing is one real unit. When the column is built, the firmware runs
@@ -25,7 +25,7 @@ self-watering nest, ESP32 firmware in C# on .NET nanoFramework, and a local Blaz
 
 ## 3. Done when (acceptance checks)
 1. build — `Formicarium.slnx` builds clean on main, and `firmware/build-firmware.ps1` produces the `.pe` image.
-2. exists — `R:\MindAttic\Apps\Formicarium\Release` holds the dashboard, which opens on local SQL Server (no Azure).
+2. exists — `<Release folder>\Formicarium` holds the dashboard, which opens on local SQL Server (no Azure).
 3. signoff — the owner's built column completes the Build page bring-up order and a two-week empty run with no
    unexplained fault bits in the dashboard history.
 4. signoff — README, `formicarium-project.md` and `docs/bom.md` describe the column as built, not as planned.
@@ -50,8 +50,8 @@ next milestones, not dropped:
 - Control core is shared by firmware, NUnit tests and the dashboard simulator; safety rules in README are tested.
 - Dashboard: Home, History, Traffic, Camera and Build pages; settings live in MindAttic Vault (FOR-T23).
 - Lighting state published thread-safely (de60bee, FOR-T39); bughunt fixes c370eef (FOR-T26).
-- Shared run menu adopted (37af947, MAT-T306); the R: deploy verified both Debug and Release build, land
-  under `R:\MindAttic\Apps\Formicarium` and start (FOR-T40).
+- Shared run menu adopted (37af947, MAT-T306); the R: deploy was verified (FOR-T40); it is now one flat Release copy
+  under `<Release folder>\Formicarium` (MAT-T550).
 - Nothing has been ordered or built; the firmware has never run on an ESP32.
 
 ## 7. Decision record

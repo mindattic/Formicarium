@@ -114,8 +114,8 @@ The hardware-free `Core/` control loop shared by firmware, NUnit tests and the d
 #### F3.1 Runs from the standard install — FOR-T43 — MS-51
 - **FOR-T44 Default DB to local SQL** — As the owner, I want the dashboard to open on local SQL Server, so that it runs
   with Azure gone. Acceptance: a fresh run creates the Formicarium database on localhost.
-- **FOR-T40 Formicarium on R:** — Acceptance: Debug and Release builds land and start under
-  `R:\MindAttic\Apps\Formicarium`.
+- **FOR-T40 Formicarium on R:** — Acceptance: the Release build lands and starts under
+  `<Release folder>\Formicarium`.
 #### F3.2 Firmware fault contract — FOR-T45 — MS-51
 - **FOR-T7 Fault contract parity tests** — Acceptance: dashboard Faults equal firmware Faults by name and value, and
   FaultText describes each bit in priority order.
@@ -183,7 +183,7 @@ The hardware-free `Core/` control loop shared by firmware, NUnit tests and the d
 - Secrets: Wi-Fi credentials live in the device config block, never in git (FOR-LAW-9); settings in MindAttic Vault.
 
 ## 6. Interfaces and dependencies
-- **Platform by concern** (`docs/ECOSYSTEM.md` §2.1): credentials and settings, MindAttic.Vault (database connection, FOR-T44); shipping, the shared run menu (FOR-T40); the plan, MindAttic.Tickets; documentation hub, MindAttic.Docs. (`run.ps1`, deploy to `R:\MindAttic\Apps\Formicarium`).
+- **Platform by concern** (`docs/ECOSYSTEM.md` §2.1): credentials and settings, MindAttic.Vault (database connection, FOR-T44); shipping, the shared run menu (FOR-T40); the plan, MindAttic.Tickets; documentation hub, MindAttic.Docs. (`run.ps1`, deploy to `<Release folder>\Formicarium`).
 - Outside: nanoFramework tooling (`nanoff`), an ONVIF/RTSP camera, vendors in `docs/bom.md`.
 - The controller's HTTP API is the contract between firmware and dashboard; fault bits must match by name and value.
 
