@@ -128,6 +128,6 @@ _Nothing recorded yet._
 | FOR-T105 | 2026-11-30 | feature | open | Firmware and dashboard read the chamber probe and show it on Home and History | — |
 | FOR-T106 | 2026-11-30 | feature | open | The finished product: docs as built, owner sign-off | — |
 | FOR-T107 | 2026-11-30 | feature | open | Every doc describes the two-chamber column as built, the dashboard is redeployed, and the owner signs off on the finished habitat | — |
-| FOR-T108 | 2026-12-03 | chore | open | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | — |
+| FOR-T108 | 2026-12-03 | chore | closed | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | 9f7b99c |
 | FOR-T109 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
-| FOR-T110 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| FOR-T110 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
