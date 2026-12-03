@@ -60,11 +60,11 @@ _Nothing recorded yet._
 | FOR-T37 | 2026-11-25 | chore | wont-do | Move Formicarium to Hetzner SQL with the DB move script, verify, and repoint Formicarium's connection strings (Vault + server env file) | portfolio reset: Azure decommissioned 2026-11-26, Hetzner hosting out of scope; dashboard runs locally |
 | FOR-T38 | 2026-11-25 | feature | wont-do | Add Formicarium to the reusable deploy workflow and a systemd/Caddy entry, deploy on push to main, verify /health and the main pages; if Formicarium only runs locally, record that and close | portfolio reset: Azure decommissioned 2026-11-26, Hetzner hosting out of scope; dashboard runs locally |
 | FOR-T39 | 2026-11-26 | fix | closed | ControlLoop.BuildState publishes the lighting controller's live RiserChannel/RiserBrightness arrays, so the HTTP thread can serialise a half-updated mapping; copy them into the state | de60bee |
-| FOR-T40 | 2026-11-26 | feature | open | Install the dashboard through the shared run menu (MindAttic.Agency deploy-lib run.ps1/run.bat) to R:\MindAttic\Apps\Formicarium | — |
+| FOR-T40 | 2026-11-26 | feature | closed | Install the dashboard through the shared run menu (MindAttic.Agency deploy-lib run.ps1/run.bat) to R:\MindAttic\Apps\Formicarium | aaf884b |
 | FOR-T41 | 2026-11-27 | chore | closed | Portfolio reset (MAT-T324): release charter (docs/RELEASE.md, one milestone), bible, and triage of every open ticket into epic>feature>task for: Formicarium, Hardware.ChiMesh, Hardware.Claudia | Formicarium c9b9e8f, Hardware.ChiMesh b7de50d, Hardware.Claudia 011110d |
 | FOR-T42 | 2026-11-27 | feature | open | The local dashboard installs on R:, opens on local SQL Server and labels every firmware fault correctly, before any real controller talks to it | — |
 | FOR-T43 | 2026-11-27 | feature | open | The dashboard installs and runs through the shared run menu to R:\MindAttic\Apps, with its database settings resolved from Vault and defaulting to local SQL | — |
-| FOR-T44 | 2026-11-27 | fix | open | Default the dashboard database to local SQL Server, with the connection string resolved from Vault settings (no Azure, no connection string in the repo) | — |
+| FOR-T44 | 2026-11-27 | fix | closed | Default the dashboard database to local SQL Server, with the connection string resolved from Vault settings (no Azure, no connection string in the repo) | 43d26d0 |
 | FOR-T45 | 2026-11-27 | feature | open | Dashboard fault labels, channels and state fields stay in lockstep with the firmware Core so safety alarms are never mislabelled | — |
 | FOR-T46 | 2026-11-27 | feature | open | One column is built and every subsystem works: parts on hand, subsystems proven on the bench, column assembled | — |
 | FOR-T47 | 2026-11-27 | feature | open | The BOM is current and every part, including the AAC nest core, is ordered | — |
@@ -128,3 +128,6 @@ _Nothing recorded yet._
 | FOR-T105 | 2026-11-30 | feature | open | Firmware and dashboard read the chamber probe and show it on Home and History | — |
 | FOR-T106 | 2026-11-30 | feature | open | The finished product: docs as built, owner sign-off | — |
 | FOR-T107 | 2026-11-30 | feature | open | Every doc describes the two-chamber column as built, the dashboard is redeployed, and the owner signs off on the finished habitat | — |
+| FOR-T108 | 2026-12-03 | chore | open | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | — |
+| FOR-T109 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| FOR-T110 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
