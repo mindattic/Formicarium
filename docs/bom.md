@@ -1,7 +1,7 @@
 # Bill of Materials
 
 Everything the column is made of, with sourcing and a costed total. **Links last checked
-2026-09-03** — see [Cost and sourcing status](#cost-and-sourcing-status) for what is verified and
+2026-12-06** (Adafruit lines re-read that day; see below for what could not be) — see [Cost and sourcing status](#cost-and-sourcing-status) for what is verified and
 what is still an estimate. The build order, drawings and pin table live on
 the dashboard's **Build** page (`/build`).
 
@@ -124,7 +124,14 @@ Below 8 in those two demands collide.
 
 ## Cost and sourcing status
 
-**Links last checked: 2026-09-03.** A ✔ price was read off the vendor's own page on that date. A ~
+**Re-check 2026-12-06 (FOR-T48).** Re-read from the vendor page and unchanged: Adafruit SHT31-D
+$13.95 in stock, Adafruit IR break beam $2.95 in stock. **Not re-confirmed this pass:** Canal Plastics
+(HTTP 429 rate-limited) and Stateside Ants (the page price did not load in the fetch), so those two
+keep their ✔ from **2026-09-03** and need a manual look. The Amazon links were not re-opened (Amazon
+serves nothing to an automated fetch) and are still last confirmed 2026-09-03. Every ~ line is
+still an estimate. The planning total is unchanged.
+
+**Links last checked: 2026-09-03** (except the two Adafruit lines above). A ✔ price was read off the vendor's own page on that date. A ~
 price is an estimate from typical US retail and has **not** been quoted — Amazon serves no price to
 an automated fetch, and Amazon prices move weekly anyway. Treat the total as a planning figure, not
 a quote.

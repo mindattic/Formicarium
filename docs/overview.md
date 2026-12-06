@@ -145,7 +145,7 @@ What compiling it caught: five real defects that desktop testing could not find,
 
 ## Cost and parts
 
-Parts links were last checked 2026-09-03. The planning total is roughly $560 to $640, excluding tools. Four prices are confirmed against the vendor and the rest are estimates. One part, the AAC nest core, is hard to buy in small quantities in the US and should be settled before any acrylic is cut. The colony itself comes from a US ant supplier; see the design record. Full detail, the cut list and the reasons behind each part are in [docs/bom.md](bom.md).
+Parts links were last checked 2026-09-03; on 2026-12-06 the two Adafruit prices were re-read and unchanged, while Canal Plastics and Stateside Ants could not be re-read (rate limit, page did not load) and Amazon links were not re-opened. The planning total is still roughly $560 to $640, excluding tools. Four prices are vendor-confirmed (two re-confirmed 2026-12-06) and the rest are estimates. One part, the AAC nest core, is hard to buy in small quantities in the US and should be settled before any acrylic is cut. The colony itself comes from a US ant supplier; see the design record. Full detail, the cut list and the reasons behind each part are in [docs/bom.md](bom.md).
 
 ## Project layout
 
