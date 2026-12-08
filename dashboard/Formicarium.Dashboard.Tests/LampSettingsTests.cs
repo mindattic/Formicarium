@@ -97,9 +97,23 @@ public class LampSettingsTests
     [Test]
     public void Setting_DatabaseConnection_ImportsRoundTripsAndIsTheDatabaseUsed()
     {
-        const string cs = "Server=.;Database=Ants;Trusted_Connection=True";
+        const string cs = "Server=ants-sql;Database=Ants;Trusted_Connection=True";
         Assert.That(FormicariumSettings.Load(Legacy(new() { ["ConnectionStrings:Formicarium"] = cs })).DatabaseConnection, Is.EqualTo(cs));
-        Assert.That(FormicariumSettings.Load().DatabaseConnection, Is.EqualTo(cs), "Program.cs opens this connection");
+        Assert.That(FormicariumSettings.Load().ResolveDatabaseConnection(_ => "vault"), Is.EqualTo(cs), "Program.cs opens this connection");
+    }
+
+    [Test]
+    public void LocalDbOrLocalhostConnection_IsDroppedAndTheVaultEntryUsed()
+    {
+        const string localDb = @"Server=(localdb)\MSSQLLocalDB;Database=Formicarium;Integrated Security=True";
+        var s = FormicariumSettings.Load(Legacy(new() { ["ConnectionStrings:Formicarium"] = localDb }));
+        Assert.That(s.DatabaseConnection, Is.Empty);
+        Assert.That(FormicariumSettings.Load().DatabaseConnection, Is.Empty, "the saved LocalDB connection is dropped");
+        Assert.That(s.ResolveDatabaseConnection(e => e == FormicariumSettings.DatabaseEntry ? "Server=mindattic-01" : null), Is.EqualTo("Server=mindattic-01"));
+        Assert.That(() => s.ResolveDatabaseConnection(_ => null),
+            Throws.InvalidOperationException.With.Message.Contains("'" + FormicariumSettings.DatabaseEntry + "'"));
+        Assert.That(FormicariumSettings.IsLocalConnection("Server=localhost;Database=Formicarium"), Is.True);
+        Assert.That(FormicariumSettings.IsLocalConnection("Server=100.78.183.37;Database=Formicarium"), Is.False);
     }
 
     [Test]
@@ -115,7 +129,7 @@ public class LampSettingsTests
     {
         var s = FormicariumSettings.Load(Legacy(new()));
         Assert.That((s.Controller.UseSimulator, s.Controller.BaseAddress, s.Camera.StreamUrl), Is.EqualTo((true, "http://formicarium.local", "")));
-        Assert.That(s.DatabaseConnection, Is.EqualTo(FormicariumSettings.DefaultDatabaseConnection));
+        Assert.That(s.DatabaseConnection, Is.Empty, "empty uses the Vault Databases entry");
         var m = SettingsManifestFile.TryRead(Path.Combine(Folder, SettingsManifest.FileName))!;
         Assert.That(m.AllFields().Where(f => f.Kind != SettingKind.Object).All(f => !string.IsNullOrWhiteSpace(f.Help)), Is.True);
     }

@@ -74,7 +74,7 @@ dotnet run --project dashboard/Formicarium.Dashboard
 
 The tests run the 58 control-logic tests. The dashboard starts against the simulator, which models thermal, hydration and foraging dynamics at 120x wall-clock, so a full day passes in twelve minutes: long enough to watch the midnight colour rotation and the daily traffic cycle. Open `/build` for the build manual.
 
-To use real hardware, set `Controller:UseSimulator` to `false` and point `Controller:BaseAddress` at the ESP32 in MindAttic Vault (Formicarium tab); nothing else changes. Telemetry uses the Database setting, which defaults to the `Formicarium` database on local SQL Server, opened with the current Windows login; no Azure is needed.
+To use real hardware, set `Controller:UseSimulator` to `false` and point `Controller:BaseAddress` at the ESP32 in MindAttic Vault (Formicarium tab); nothing else changes. Telemetry uses the MindAttic Vault Databases entry `Formicarium` (the `Formicarium` database on mindattic-01, login `app_formicarium`); a saved LocalDB or localhost connection is dropped, and a missing entry stops startup with one line naming it.
 
 ## How it works
 

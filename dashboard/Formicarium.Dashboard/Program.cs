@@ -17,9 +17,8 @@ builder.Services.AddRazorComponents()
 var settings = FormicariumSettings.Load(builder.Configuration);
 builder.Services.AddSingleton(settings);
 
-var connectionString = settings.DatabaseConnection;
-if (string.IsNullOrWhiteSpace(connectionString))
-    throw new InvalidOperationException("Set the Formicarium database connection in MindAttic Vault (Formicarium tab).");
+// The database is the Vault Databases entry Formicarium on mindattic-01 (FOR-T113); a missing entry throws, naming it.
+var connectionString = settings.ResolveDatabaseConnection();
 
 builder.Services.AddDbContextFactory<FormicariumDbContext>(options => options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure()));
 

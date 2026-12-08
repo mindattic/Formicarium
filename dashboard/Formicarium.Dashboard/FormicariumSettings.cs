@@ -1,4 +1,5 @@
 using Formicarium.Dashboard.Services;
+using MindAttic.Vault.Databases;
 using MindAttic.Vault.Settings;
 using MindAttic.Vault.Settings.Manifest;
 
@@ -20,16 +21,58 @@ public sealed class FormicariumSettings
     public CameraSettings Camera { get; set; } = new();
 
     [Setting("Database", Group = "Storage", Order = 3,
-        Help = "SQL Server connection string for telemetry and build progress.", NotSecret = true)]
-    public string DatabaseConnection { get; set; } = DefaultDatabaseConnection;
+        Help = "Optional SQL Server connection string for telemetry and build progress. Empty uses the MindAttic Vault Databases entry 'Formicarium' on mindattic-01.",
+        NotSecret = true)]
+    public string DatabaseConnection { get; set; } = "";
+
+    /// <summary>The MindAttic Vault Databases entry the dashboard's database comes from (login <c>app_formicarium</c>).</summary>
+    public const string DatabaseEntry = "Formicarium";
 
     /// <summary>
-    /// The default database: <c>Formicarium</c> on local SQL Server, opened with the current Windows
-    /// login (no secret in the string, no Azure). Edit the Database setting in MindAttic Vault to
-    /// point at a different SQL Server instance.
+    /// The connection string the dashboard opens: the Database setting when it names a remote server, otherwise
+    /// the Vault Databases entry <see cref="DatabaseEntry"/> (<c>%APPDATA%\MindAttic\Databases\providers.json</c>,
+    /// server mindattic-01). There is no LocalDB or localhost fallback: a missing entry throws, naming it.
     /// </summary>
-    public const string DefaultDatabaseConnection =
-        "Server=localhost;Database=Formicarium;Trusted_Connection=True;TrustServerCertificate=True;";
+    public string ResolveDatabaseConnection(Func<string, string?>? vault = null)
+    {
+        if (!string.IsNullOrWhiteSpace(DatabaseConnection) && !IsLocalConnection(DatabaseConnection))
+            return DatabaseConnection;
+        vault ??= entry => DatabaseRegistry.Default.Resolve(entry, AppId);
+        var resolved = vault(DatabaseEntry);
+        if (string.IsNullOrWhiteSpace(resolved))
+            throw new InvalidOperationException(
+                $"No Formicarium database: add the MindAttic Vault Databases entry '{DatabaseEntry}' (%APPDATA%\\MindAttic\\Databases\\providers.json, server mindattic-01, login app_formicarium).");
+        return resolved;
+    }
+
+    /// <summary>
+    /// True for a connection string on this machine (LocalDB, localhost, <c>.</c>, <c>(local)</c>): the pre-mindattic-01
+    /// databases, which the dashboard no longer uses (FOR-T113).
+    /// </summary>
+    public static bool IsLocalConnection(string? connection)
+    {
+        if (string.IsNullOrWhiteSpace(connection)) return false;
+        string server;
+        try
+        {
+            var b = new System.Data.Common.DbConnectionStringBuilder { ConnectionString = connection };
+            server = (b.TryGetValue("Server", out var v) || b.TryGetValue("Data Source", out v) || b.TryGetValue("Address", out v)
+                || b.TryGetValue("Addr", out v) || b.TryGetValue("Network Address", out v)) ? v?.ToString() ?? "" : "";
+        }
+        catch (ArgumentException) { return false; }
+        server = server.Trim();
+        if (server.StartsWith("tcp:", StringComparison.OrdinalIgnoreCase)) server = server[4..];
+        if (server.StartsWith("np:", StringComparison.OrdinalIgnoreCase) || server.StartsWith("lpc:", StringComparison.OrdinalIgnoreCase))
+            server = server[(server.IndexOf(':') + 1)..];
+        var host = server.Split('\\', ',')[0].Trim();
+        return host.Length == 0
+            || host == "."
+            || host.StartsWith("(localdb)", StringComparison.OrdinalIgnoreCase)
+            || host.Equals("(local)", StringComparison.OrdinalIgnoreCase)
+            || host.Equals("localhost", StringComparison.OrdinalIgnoreCase)
+            || host == "127.0.0.1" || host == "::1"
+            || host.Equals(Environment.MachineName, StringComparison.OrdinalIgnoreCase);
+    }
 
     public sealed class ControllerSettings
     {
@@ -52,7 +95,8 @@ public sealed class FormicariumSettings
 
     /// <summary>
     /// Loads the Vault settings. On the first run after LAMP, values in the old <c>appsettings.json</c>
-    /// keys (Controller:*, Camera:StreamUrl, ConnectionStrings:Formicarium) are imported so nothing changes.
+    /// keys (Controller:*, Camera:StreamUrl, ConnectionStrings:Formicarium) are imported so nothing changes. A saved
+    /// or imported LocalDB or localhost connection is dropped, so the database comes from the Vault Databases entry.
     /// </summary>
     public static FormicariumSettings Load(IConfiguration? legacy = null, ISettingsStore<FormicariumSettings>? store = null)
     {
@@ -66,7 +110,13 @@ public sealed class FormicariumSettings
             imported.DatabaseConnection = legacy.GetConnectionString("Formicarium") is { Length: > 0 } c ? c : imported.DatabaseConnection;
             store.Save(imported);
         }
-        return store.LoadOrSeed();
+        var settings = store.LoadOrSeed();
+        if (IsLocalConnection(settings.DatabaseConnection))
+        {
+            settings.DatabaseConnection = "";
+            store.Save(settings);
+        }
+        return settings;
     }
 
     /// <summary>Registers the controller client the settings choose: the simulator, or HTTP to the ESP32.</summary>
