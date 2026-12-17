@@ -46,6 +46,7 @@ $Override = @{
     Exe         = 'Formicarium.Dashboard.exe'
     DebugArgs   = @('--environment', 'Development', '--urls', 'https://localhost:7257;http://localhost:5028')
     ReleaseArgs = @('--environment', 'Development', '--urls', 'https://localhost:7257;http://localhost:5028')
+    OpenUrl     = 'https://localhost:7257'               # the Release launcher (start.bat) opens this once the port answers (MAT-T705)
     Plan        = @{ Kind = 'dotnet'; Projects = @("$PSScriptRoot\dashboard\Formicarium.Dashboard\Formicarium.Dashboard.csproj") }
 }
 function Find-DeployLib {
