@@ -2,7 +2,7 @@
 # Formicarium
 
 <!-- mindattic:showcase -->
-**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/formicarium/)**
+[![Formicarium tour](https://mindattic.com/projects/formicarium/shots/formicarium-shot-00.jpg)](https://mindattic.com/projects/formicarium/)
 <!-- /mindattic:showcase -->
 
 A self-regulating ant habitat: one acrylic column with a heated, self-watering nest, ESP32 firmware in C# on .NET nanoFramework, and a Blazor dashboard that runs the real control loop against a colony simulator.
